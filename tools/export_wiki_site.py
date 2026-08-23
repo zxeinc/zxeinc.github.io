@@ -284,6 +284,10 @@ def assign_link_variants(entities: dict[str, dict]) -> None:
     """Attach manual and generated spellings, rejecting ambiguous link text."""
     owners: dict[str, set[str]] = defaultdict(set)
     candidates: dict[str, list[str]] = {}
+    canonical_owners: dict[str, set[str]] = defaultdict(set)
+    for entity_id, entity in entities.items():
+        if not entity["hidden"] and entity_id not in LINK_DISABLED:
+            canonical_owners[entity["name"].casefold()].add(entity_id)
     for entity_id, entity in entities.items():
         if entity["hidden"] or entity_id in LINK_DISABLED:
             entity["link_variants"] = []
@@ -294,7 +298,17 @@ def assign_link_variants(entities: dict[str, dict]) -> None:
         for form in unique:
             owners[form.casefold()].add(entity_id)
     for entity_id, forms in candidates.items():
-        entities[entity_id]["link_variants"] = [form for form in forms if owners[form.casefold()] == {entity_id}]
+        entities[entity_id]["link_variants"] = [
+            form
+            for form in forms
+            if (
+                canonical_owners.get(form.casefold()) == {entity_id}
+                or (
+                    form.casefold() not in canonical_owners
+                    and owners[form.casefold()] == {entity_id}
+                )
+            )
+        ]
 
 
 def reader_text(value: str) -> str:

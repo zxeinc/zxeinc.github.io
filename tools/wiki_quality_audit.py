@@ -25,7 +25,11 @@ EXPECTED = {
     "term-": {"термин"},
     "vis-": {"временный визуальный объект"},
 }
-TECHNICAL_PROSE = re.compile(r"\b(?:субтитр\w*|архив\w*|сло[йя]\w*|карточк\w*)\b", re.IGNORECASE)
+TECHNICAL_PROSE = re.compile(
+    r"\b(?:субтитр\w*|ocr|whisper|архив\w*|сло[йя]\w*|карточк\w*|"
+    r"идентификатор\w*|редактор\w*|техническ\w*)\b",
+    re.IGNORECASE,
+)
 
 
 def jsonl(path: Path) -> list[dict]:

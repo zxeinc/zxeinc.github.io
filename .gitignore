@@ -8,6 +8,8 @@ data/tiktok/derived/
 data/models/
 data/backups/
 .venv/
+__pycache__/
+*.py[cod]
 
 # The current GitHub Pages workflow publishes the checked-in static snapshot.
 # Rebuild locally with `npm run build` before committing an updated dist/.
