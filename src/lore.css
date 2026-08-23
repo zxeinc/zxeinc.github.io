@@ -1,0 +1,16 @@
+.lore-section {
+  border-left: 3px solid var(--moss-dark);
+  padding-left: 20px !important;
+  background: linear-gradient(90deg, #18151d9c, transparent);
+}
+
+.lore-section > p:not(.eyebrow) {
+  color: #d5cdc5 !important;
+  font: 17px/1.7 Georgia, 'Times New Roman', serif !important;
+}
+
+.fact-list { margin: 0; padding: 0; list-style: none; }
+.fact-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 10px 0; border-top: 1px solid #38323d; color: #c9c0c4; font-size: 13px; line-height: 1.55; }
+.fact-list .source-link { flex: 0 0 auto; }
+.wiki-inline-link { color: #b9ce91; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.wiki-inline-link:hover { color: #ddad7d; text-decoration-style: solid; }

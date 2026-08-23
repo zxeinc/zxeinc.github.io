@@ -1,0 +1,13 @@
+node_modules/
+src/generated/
+public/media/
+
+# Local-only research archive. These files must not be committed or published.
+data/tiktok/raw/
+data/tiktok/derived/
+data/models/
+data/backups/
+.venv/
+
+# The current GitHub Pages workflow publishes the checked-in static snapshot.
+# Rebuild locally with `npm run build` before committing an updated dist/.

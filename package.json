@@ -1,0 +1,19 @@
+{
+  "name": "zazerkalye-wiki",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "data:build": ".venv\\Scripts\\python.exe tools\\export_wiki_site.py",
+    "dev": "vite",
+    "build": "npm run data:build && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {}
+}
